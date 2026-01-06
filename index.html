@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CariAnime</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>CariAnime 🎌</h1>
+        <form id="search-form">
+            <input 
+                type="text" 
+                id="search-input" 
+                placeholder="Ketik judul anime..." 
+                autocomplete="off"
+            >
+        </form>
+    </header>
+
+    <main id="anime-container">
+        </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <img id="modal-img" src="" alt="">
+                <div class="modal-title-info">
+                    <h2 id="modal-title">Judul Anime</h2>
+                    <span id="modal-status">Status</span>
+                    <span id="modal-score">⭐ 0.0</span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <h3>Sinopsis:</h3>
+                <p id="modal-synopsis">Deskripsi anime...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

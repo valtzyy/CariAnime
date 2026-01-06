@@ -1,0 +1,167 @@
+:root {
+    --bg-color: #1a1a1a;
+    --card-bg: #2d2d2d;
+    --text-color: #ffffff;
+    --accent: #ff6b6b; /* Warna merah muda jepang */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: sans-serif;
+}
+
+/* Header Sticky (Menempel di atas) */
+header {
+    background-color: var(--card-bg);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+/* Kolom Pencarian */
+#search-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 2px solid #444;
+    background-color: #121212;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+#search-input:focus {
+    border-color: var(--accent);
+}
+
+/* Grid Container untuk Poster */
+main {
+    padding: 20px;
+    display: grid;
+    /* Mantra sakti agar responsif otomatis: */
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); 
+    gap: 20px;
+}
+
+/* Desain Kartu Anime */
+.anime-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+
+.anime-card:hover {
+    transform: scale(1.03); /* Efek zoom sedikit saat disentuh */
+}
+
+.anime-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Agar gambar tidak gepeng */
+}
+
+.anime-info {
+    padding: 10px;
+}
+
+.anime-info h3 {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis; /* Judul panjang jadi titik-titik... */
+}
+
+.anime-info span {
+    font-size: 0.8rem;
+    background-color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* --- CSS UNTUK MODAL POPUP --- */
+
+/* Latar belakang gelap (Overlay) */
+.modal {
+    display: none; /* Sembunyi secara default */
+    position: fixed; 
+    z-index: 999; /* Agar muncul di paling depan */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8); /* Hitam transparan */
+    align-items: center;
+    justify-content: center;
+}
+
+/* Kotak Konten Modal */
+.modal-content {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    width: 90%; /* Agar pas di HP */
+    max-width: 500px;
+    max-height: 80vh; /* Maksimal 80% tinggi layar */
+    border-radius: 15px;
+    padding: 20px;
+    position: relative;
+    overflow-y: auto; /* Agar bisa discroll kalau sinopsis panjang */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    animation: muncul 0.3s;
+}
+
+/* Animasi Muncul */
+@keyframes muncul {
+    from {transform: scale(0.7); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+/* Tombol Close (X) */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #aaa;
+}
+.close-btn:hover { color: #fff; }
+
+/* Tata letak dalam modal */
+.modal-header {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    align-items: start;
+}
+
+.modal-header img {
+    width: 100px;
+    border-radius: 8px;
+}
+
+.modal-title-info h2 { font-size: 1.2rem; margin-bottom: 5px; }
+.modal-body p { line-height: 1.6; font-size: 0.95rem; color: #ddd; }
+#modal-status { font-size: 0.8rem; background: #444; padding: 2px 6px; border-radius: 4px; }
+
